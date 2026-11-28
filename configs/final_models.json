@@ -1,0 +1,19 @@
+{
+  "_note": "Fill in the winning hyperparameters from results/tables/experiments.csv (VALIDATION scores only). Then the lead runs scripts/05_final_test_eval.py ONCE.",
+  "binary": [
+    {"name": "majority_class", "type": "dummy", "params": {}},
+    {"name": "logreg_balanced", "type": "logreg", "params": {"class_weight": "balanced"}},
+    {"name": "linear_svm", "type": "linear_svm", "params": {"C": 0.1, "class_weight": "balanced"}},
+    {"name": "svc_poly", "type": "svc", "train_size": 20000,
+     "params": {"kernel": "poly", "C": 1, "degree": 3, "coef0": 1, "class_weight": "balanced"}},
+    {"name": "svc_rbf", "type": "svc", "train_size": 20000,
+     "params": {"kernel": "rbf", "C": 10, "gamma": "scale", "class_weight": "balanced"}}
+  ],
+  "multi": [
+    {"name": "majority_class", "type": "dummy", "params": {}},
+    {"name": "logreg_balanced", "type": "logreg", "params": {"class_weight": "balanced"}},
+    {"name": "linear_svm", "type": "linear_svm", "params": {"C": 0.1, "class_weight": "balanced"}},
+    {"name": "svc_rbf", "type": "svc", "train_size": 20000,
+     "params": {"kernel": "rbf", "C": 10, "gamma": "scale", "class_weight": "balanced"}}
+  ]
+}

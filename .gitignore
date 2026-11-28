@@ -1,0 +1,22 @@
+# data (download instructions are in data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+
+# generated results: commit only the final figures/tables you cite (git add -f)
+results/*/*
+!results/*/.gitkeep
+
+# python / envs
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# office / OS junk
+~$*
+.DS_Store
+Thumbs.db
+
+# local Claude settings
+.claude/
