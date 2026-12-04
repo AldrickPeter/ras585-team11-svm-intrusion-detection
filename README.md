@@ -88,7 +88,7 @@ report/  slides/    written report and slide deck sources + exported PDFs
 |---|---|
 | Aldrick Peter (lead) | |
 | Member B | YanBai Lin |
-| Member C | |
+| Member C | Yi-Hung Ting|
 | Member D | |
 
 ## References
