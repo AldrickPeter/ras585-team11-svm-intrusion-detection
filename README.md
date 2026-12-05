@@ -63,10 +63,29 @@ Get the data: see [data/README.md](data/README.md). The CSVs go in `data/raw/` a
 | 3 | `python scripts/03_linear_svm.py --task binary` (and `multi`) | B | linear SVM C-sweep, top weights |
 | 4 | `python scripts/04_kernel_svm.py --task binary` (and `multi`) | C | poly/RBF grids, Nystroem, timings |
 | 5 | `python scripts/05_final_test_eval.py --task binary` (and `multi`) | A (once) | `final_test_results.csv`, confusion matrices, test predictions |
-| 6 | `python scripts/06_error_analysis.py` | D | per-family detection, PR curves |
+| 6 | `python scripts/06_error_analysis.py` | D | saved test metrics, per-family detection and recall, confusion pairs, false alarms by service/proto, PR curves |
 
 Add `--quick` to any of steps 2 to 5 for a fast run on 5k rows while developing.
 Before pushing, run `python tests/smoke_test.py` (fake data, about 1 minute), which checks every script still runs.
+
+## Part D: Error analysis
+
+Run the controlled experiments on the held-out validation split of the training CSV.
+
+```powershell
+python scripts/06_error_analysis.py --validation
+python scripts/06_error_analysis.py --validation --target-far 0.01
+```
+
+- **Class weights.** Fit two multiclass linear SVMs with the same C, training rows and preprocessing. Compare `None` with `balanced` in `multi_class_weight_recall_validation.csv`, using the validation counts and percentage-point recall changes for each class. Use `multi_class_weight_metrics_validation.csv` to check the overall trade-off in macro-F1 and balanced accuracy.
+- **Alert threshold.** Compare the binary linear SVM's default cutoff with the cutoff that maximizes attack recall under the requested validation false-alarm cap. The default cap is 1% of normal flows. Validation operating points are in `binary_threshold_validation.csv`. A refitted model needs its own calibration, and the achieved rate can change on new traffic.
+
+Use `--validation --quick` for a smaller run with a `_quick` suffix on its outputs. Once Member A shares both step 05 prediction CSVs, place them in `results/predictions/` and run `python scripts/06_error_analysis.py`.
+
+- **Final test comparison.** Use `part_d_test_metrics.csv` for macro-F1, balanced accuracy and binary attack metrics. The PR plot compares attack precision and recall across decision thresholds, with average precision (the project's PR-AUC metric) and test attack prevalence as references.
+- **Missed attacks and confusions.** Binary family detection counts any attack alert as a hit. Multiclass recall requires the correct family label. Read both rates alongside their class counts. `multi_confusions.csv` lists directed errors per model by count and as a share of the actual class, so rare classes remain visible.
+- **False alarms.** `binary_false_alarms_by_service.csv` and `binary_false_alarms_by_proto.csv` divide false alarms by the number of normal flows in each group. Use counts to identify the biggest contributors to alert workload and rates to compare groups. These tables require step 05 exports with `service` and `proto` columns. Older exports still support the other analyses.
+- **Generalizability.** Discuss train deduplication, the 10.4% feature overlap between train and test reported in step 0, and the conflicting labels that limit what can be learned from the flow features. Compare class mixes in `class_balance.csv`. Duplicate test rows and the small sample sizes for rare families affect how the aggregate and per-family results should be read.
 
 ## Repository layout
 

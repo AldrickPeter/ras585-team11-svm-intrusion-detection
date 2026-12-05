@@ -38,7 +38,9 @@ if args.quick:
     Xtr_full, ytr_full = subsample(Xtr_full, ytr_full, C.QUICK_SIZE)
 
 labels = [0, 1] if args.task == "binary" else [c for c in C.MULTI_CLASSES if c in set(yte)]
-preds = pd.DataFrame({"attack_cat": test_df[C.TARGET_MULTI], "label": test_df[C.TARGET_BINARY]})
+preds = test_df[[C.TARGET_MULTI, C.TARGET_BINARY]].copy()
+if args.task == "binary":
+    preds[["service", "proto"]] = test_df[["service", "proto"]]
 
 for item in spec:
     Xtr, ytr = Xtr_full, ytr_full
