@@ -1,0 +1,2 @@
+script,task,model,params,C,class_weight,n_train,n_validation,fit_sec,accuracy,balanced_acc,macro_f1,weighted_f1,attack_precision,attack_recall,false_alarm_rate,roc_auc,pr_auc
+03_linear_svm,binary,linear_svm,C=10;class_weight=balanced,10.0,balanced,86192,21548,14.54,0.9126601076666048,0.9108954052483104,0.912076203571035,0.9123395589489912,0.8827262238338552,0.9589077887197851,0.13711697822316438,0.9762727408868669,0.9744558593326307

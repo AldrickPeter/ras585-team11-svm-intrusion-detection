@@ -1,0 +1,2 @@
+script,task,model,params,C,class_weight,n_train,n_validation,fit_sec,accuracy,balanced_acc,macro_f1,weighted_f1
+03_linear_svm,multi,linear_svm,C=10;class_weight=balanced,10.0,balanced,86192,21548,391.25,0.7014572118062001,0.6089657307236804,0.4505130874655294,0.7367934782926655

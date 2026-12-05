@@ -1,0 +1,3 @@
+script,task,model,params,n_train,n_validation,fit_sec,accuracy,balanced_acc,macro_f1,weighted_f1
+02_baselines,multi,majority_class,strategy=most_frequent,86192,21548,0.86,0.4816224243549285,0.1,0.06501284219758191,0.313116426734038
+02_baselines,multi,logreg_balanced,class_weight=balanced,86192,21548,57.57,0.6836365323927974,0.625880743802333,0.45942403784712366,0.7267486102735926
