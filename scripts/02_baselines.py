@@ -1,36 +1,69 @@
-"""Owner: Member B. Non-SVM baselines, scored on the VALIDATION split.
-Run: python scripts/02_baselines.py --task binary   (or --task multi, add --quick while developing)"""
+"""Member B: non-SVM validation baselines.
+
+Run python scripts/02_baselines.py --task binary (or --task multi).
+Use --quick only for development: it uses a stratified 5,000-row subset of
+the official training file. This script never reads the official test file.
+"""
 import argparse
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ids_svm import config as C
 from ids_svm.data import train_val
 from ids_svm.evaluate import log_result, metrics, scores_of, timed_fit
 from ids_svm.preprocess import make_model
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--task", choices=["binary", "multi"], default="binary")
-ap.add_argument("--quick", action="store_true")
-args = ap.parse_args()
 
-Xtr, Xva, ytr, yva = train_val(args.task, args.quick)
+def run(task: str, quick: bool) -> pd.DataFrame:
+    """Fit the two agreed baselines and save their validation metrics."""
+    Xtr, Xva, ytr, yva = train_val(task, quick)
+    baselines = {
+        "majority_class": DummyClassifier(strategy="most_frequent"),
+        "logreg_balanced": LogisticRegression(
+            max_iter=2000, class_weight="balanced", random_state=C.SEED
+        ),
+    }
 
-baselines = {
-    "majority_class": DummyClassifier(strategy="most_frequent"),
-    "logreg_balanced": LogisticRegression(max_iter=2000, class_weight="balanced"),
-    # TODO(Member B): optionally add a DecisionTree / RandomForest reference point.
-}
+    rows = []
+    for name, estimator in baselines.items():
+        model = make_model(Xtr, estimator)
+        fit_seconds = timed_fit(model, Xtr, ytr)
+        result = metrics(yva, model.predict(Xva), scores_of(model, Xva))
+        row = {
+            "script": "02_baselines",
+            "task": task,
+            "model": name,
+            "params": "class_weight=balanced" if name == "logreg_balanced" else "strategy=most_frequent",
+            "n_train": len(ytr),
+            "n_validation": len(yva),
+            "fit_sec": round(fit_seconds, 2),
+            **result,
+        }
+        log_result(row)
+        rows.append(row)
+        print(name, {key: round(value, 4) for key, value in result.items()})
 
-for name, est in baselines.items():
-    model = make_model(Xtr, est)
-    secs = timed_fit(model, Xtr, ytr)
-    m = metrics(yva, model.predict(Xva), scores_of(model, Xva))
-    row = {"script": "02_baselines", "task": args.task, "model": name, "params": "",
-           "n_train": len(ytr), "fit_sec": round(secs, 2), **m}
-    log_result(row)
-    print(name, {k: round(v, 4) for k, v in m.items()})
+    table = pd.DataFrame(rows)
+    suffix = "_quick" if quick else ""
+    path = C.TABLE_DIR / f"baseline_validation_{task}{suffix}.csv"
+    table.to_csv(path, index=False)
+    print(f"wrote {path}")
+    return table
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", choices=["binary", "multi"], default="binary")
+    parser.add_argument("--quick", action="store_true")
+    args = parser.parse_args()
+    run(args.task, args.quick)
+
+
+if __name__ == "__main__":
+    main()
