@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp:
                   ["03_linear_svm.py", "--task", task, "--quick"],
                   ["04_kernel_svm.py", "--task", task, "--quick", "--n", "1000"],
                   ["05_final_test_eval.py", "--task", task, "--quick"]]
-    steps.append(["06_error_analysis.py"])
+    steps += [["06_error_analysis.py"], ["06_error_analysis.py", "--validation", "--quick"]]
     for s in steps:
         print(">>", " ".join(s), flush=True)
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / s[0]), *s[1:]], env=env,
@@ -56,4 +56,27 @@ with tempfile.TemporaryDirectory() as tmp:
         if r.returncode:
             print(r.stdout[-2000:], r.stderr[-4000:])
             sys.exit(f"FAILED: {s[0]}")
+
+    tables = res / "tables"
+    binary_preds = pd.read_csv(res / "predictions" / "test_predictions_binary.csv")
+    normals = binary_preds.loc[binary_preds["label"].eq(0)]
+    for feature in ("service", "proto"):
+        alarms = pd.read_csv(tables / f"binary_false_alarms_by_{feature}.csv")
+        counts = alarms.loc[alarms["model"].eq("linear_svm")].set_index(feature)
+        expected = normals.groupby(feature)["pred_linear_svm"].agg(["size", "sum"])
+        pd.testing.assert_series_equal(counts["n_normal"].sort_index(), expected["size"],
+                                       check_names=False)
+        pd.testing.assert_series_equal(counts["false_alarms"].sort_index(), expected["sum"],
+                                       check_names=False)
+
+    multi_preds = pd.read_csv(res / "predictions" / "test_predictions_multi.csv")
+    confusions = pd.read_csv(tables / "multi_confusions.csv")
+    linear_errors = confusions.loc[confusions["model"].eq("linear_svm"), "n_errors"].sum()
+    assert linear_errors == multi_preds["attack_cat"].ne(multi_preds["pred_linear_svm"]).sum()
+    thresholds = pd.read_csv(tables / "binary_threshold_validation_quick.csv").set_index("policy")
+    assert thresholds.loc["target_far", "false_alarm_rate"] <= 0.01
+    weights = pd.read_csv(tables / "multi_class_weight_recall_validation_quick.csv")
+    np.testing.assert_allclose(weights["delta_recall_pp"],
+                               100 * (weights["recall_balanced"] - weights["recall_None"]),
+                               atol=1e-10)
     print("\nall scripts ran OK; outputs:", sorted(p.name for p in res.rglob("*.*")))
