@@ -20,7 +20,7 @@ fig, ax = plt.subplots(figsize=(7, 4))
 counts.plot.barh(ax=ax)
 ax.set_xscale("log")
 ax.set_xlabel("records (log scale)")
-ax.set_title("UNSW-NB15 training set: class balance")
+ax.set_title("UNSW-NB15 training set after deduplication: class balance")
 fig.tight_layout()
 fig.savefig(C.FIG_DIR / "eda_class_balance.png", dpi=200)
 

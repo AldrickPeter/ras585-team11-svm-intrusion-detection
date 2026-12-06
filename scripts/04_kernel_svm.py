@@ -13,8 +13,11 @@ import argparse
 import sys
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from joblib import Parallel, delayed
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -50,6 +53,13 @@ ap.add_argument(
     type=int,
     default=c.KERNEL_TRAIN_SIZE,
     help="subsample size for exact SVC"
+)
+
+ap.add_argument(
+    "--jobs",
+    type=int,
+    default=1,
+    help="grid points to fit in parallel (each SVC is single-threaded)"
 )
 
 args = ap.parse_args()
@@ -106,8 +116,9 @@ if args.quick:
 # Run exact SVM experiments
 # ---------------------------------------------------------
 
-for kernel, params in grid:
-
+def fit_one(kernel, params):
+    """Fit and score one grid point. Each SVC uses a single core, so --jobs N runs
+    N grid points side by side; results are identical to a sequential run."""
     model = make_model(
         Xsub,
         SVC(
@@ -137,6 +148,14 @@ for kernel, params in grid:
         y_pred,
         score_values
     )
+    return secs, m, int(model[-1].n_support_.sum())
+
+
+fitted = Parallel(n_jobs=args.jobs)(
+    delayed(fit_one)(kernel, params) for kernel, params in grid
+)
+
+for (kernel, params), (secs, m, n_support) in zip(grid, fitted):
 
     grid_results.append(
         {
@@ -159,9 +178,7 @@ for kernel, params in grid:
                 for k, v in params.items()
             ),
             "n_train": len(ysub),
-            "n_support": int(
-                model[-1].n_support_.sum()
-            ),
+            "n_support": n_support,
             "fit_sec": round(secs, 2),
             **m,
         }
@@ -334,9 +351,13 @@ if not args.quick and not rbf_df.empty:
 # Learning Curve / Scalability Experiment
 # ---------------------------------------------------------
 
-# Use the best RBF parameters found from the full grid search.
-best_rbf_C = 10
-best_rbf_gamma = 0.1
+# Use the best RBF parameters found by the grid above (validation macro-F1).
+# Falls back to C=10, gamma=0.1 when the grid has no RBF rows (e.g. --quick).
+best_rbf_C, best_rbf_gamma = 10, 0.1
+if not rbf_df.empty and not args.quick:
+    _best = rbf_df.sort_values("macro_f1", ascending=False).iloc[0]
+    best_rbf_C, best_rbf_gamma = _best["C"], _best["gamma"]
+print(f"learning curve uses RBF C={best_rbf_C}, gamma={best_rbf_gamma}")
 
 # Training sample sizes to compare.
 learning_sizes = [2000, 5000, 10000, 20000, 40000]

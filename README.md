@@ -101,14 +101,25 @@ report/  slides/    written report and slide deck sources + exported PDFs
 
 ## Contribution statement
 
-*(Fill in at the end. Required by the guideline; it can stay here or be a separate PDF.)*
-
 | Member | Contributions |
 |---|---|
-| Aldrick Peter (lead) | |
-| Member B | YanBai Lin |
-| Member C | Yi-Hung Ting|
-| Member D | |
+| Aldrick Peter (lead, A) | Repository and shared pipeline (`ids_svm/`), data checks and EDA, experimental design, frozen configs and the one-time test run, report sections 1–4, deck and report assembly |
+| YanBai Lin (B) | Baselines and linear SVM (`02`, `03`), C-sweep and weight figures, report section 5, linear-SVM slides |
+| Yi-Hung Ting (C) | Polynomial/RBF kernels, Nystroem, heatmap and learning curve (`04`), report section 6, kernel slides |
+| Brian / BBQ0913 (D) | Error analysis, class-weight and threshold studies (`06`), smoke-test checks, report sections 7–9, evaluation slides |
+
+The same statement is in [report/contributions.md](report/contributions.md) and the report PDF. An AI coding assistant (Claude) helped scaffold the code, run the experiments and draft report text; the team reviewed all outputs.
+
+## Deliverables
+
+| Item | File |
+|---|---|
+| Slides (PDF, editable PPTX) | [slides/Team11_Slides.pdf](slides/Team11_Slides.pdf), `slides/Team11_Slides.pptx` (speaker notes on some slides) |
+| Written report (PDF, editable DOCX) | [report/Team11_Report.pdf](report/Team11_Report.pdf), `report/Team11_Report.docx` |
+| Report sources | `report/member_a.md` … `member_d.md`, `references.md`, `contributions.md` |
+| Rebuild both | `python slides/build_slides.py` and `python report/build_report.py` (needs PowerPoint/Word for the PDF export; numbers are read from `results/tables`) |
+
+The kernel grid in step 4 accepts `--jobs N` to fit N grid points in parallel (each SVC is single-threaded); the full grid then takes about 8 minutes (binary) and 25 minutes (multiclass) with `--jobs 11`.
 
 ## References
 

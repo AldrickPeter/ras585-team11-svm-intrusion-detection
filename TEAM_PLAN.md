@@ -18,7 +18,7 @@ the matching report section, and **the slides they present**.
 - **Report:** Introduction, Problem formulation, Data & preprocessing, Experimental design
 - **Presents (~3 min):** motivation, problem, data, preprocessing, experimental design
 
-### Member B: baselines + linear SVM
+### Member B (YanBai Lin): baselines + linear SVM
 - `02_baselines.py`: majority-class, balanced logistic regression (optional: decision tree)
 - `03_linear_svm.py`: C sweep × class weighting, binary + multiclass (one-vs-rest)
 - Interpretation: top positive/negative weights (which features push toward "attack")
@@ -26,7 +26,7 @@ the matching report section, and **the slides they present**.
 - **Report:** SVM background (margin, hinge loss, C), Baselines, Linear SVM results
 - **Presents (~3 min):** SVM intuition, baselines, linear SVM results + weights
 
-### Member C: kernel SVMs (polynomial, RBF) + scalability
+### Member C (Yi-Hung Ting): kernel SVMs (polynomial, RBF) + scalability
 - `04_kernel_svm.py`: RBF grid (C × gamma), polynomial grid (C × degree), on a 20k subsample
 - Nystroem RBF approximation on the full training split; fit-time vs accuracy comparison
 - Learning curve: subsample size vs macro-F1 and fit time; number of support vectors
@@ -34,7 +34,7 @@ the matching report section, and **the slides they present**.
 - **Report:** Kernel trick, kernel comparison, hyperparameter sensitivity, computational cost
 - **Presents (~3.5 min):** kernels, tuning results, the cost trade-off, chosen final models
 
-### Member D: evaluation, error analysis, minority classes, generalizability
+### Member D (Brian, BBQ0913): evaluation, error analysis, minority classes, generalizability
 - Defines the metric set with A (macro-F1, balanced acc, attack recall, false-alarm rate, PR-AUC)
 - `06_error_analysis.py`: per-family detection rate, multiclass per-class recall, confusions
   (e.g. DoS vs Exploits), false alarms by service/proto, PR curves

@@ -56,10 +56,22 @@ def per_class(y_true, y_pred) -> pd.DataFrame:
 
 
 def log_result(row: dict, name: str = "experiments.csv") -> Path:
-    """Append one experiment row to results/tables/<name>."""
+    """Append one experiment row to results/tables/<name>.
+
+    Rows from different scripts carry different keys (e.g. n_support only for SVC), so the
+    row is aligned to the file's existing header; if it brings new columns, the file is
+    rewritten with the union of columns. A plain append would shift values under the
+    wrong headings."""
     path = C.TABLE_DIR / name
     df = pd.DataFrame([row])
-    df.to_csv(path, mode="a", header=not path.exists(), index=False)
+    if not path.exists():
+        df.to_csv(path, index=False)
+        return path
+    header = pd.read_csv(path, nrows=0).columns.tolist()
+    if set(df.columns) <= set(header):
+        df.reindex(columns=header).to_csv(path, mode="a", header=False, index=False)
+    else:
+        pd.concat([pd.read_csv(path), df], ignore_index=True).to_csv(path, index=False)
     return path
 
 
