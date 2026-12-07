@@ -1,0 +1,16 @@
+<section id="tuning" data-transition="fade">
+<img class="bg" src="/_blob/b23ec95b3c74ad98888de5830a70e4e3" alt="">
+<h2 class="title">Tuning the kernels (validation)</h2>
+<div class="row anim">
+<img class="fig" src="/_blob/bceee7ba5672edadd0f1430f02ecc13f" alt="Validation macro-F1 heatmap over C and gamma for the binary RBF SVM" style="width:840px;height:525px">
+<div class="col" style="width:664px;gap:32px">
+<table class="tbl"><tr><th>Binary kernel</th><th>Best params</th><th class="num">Macro-F1</th></tr>
+<tr class="alt"><td>RBF</td><td>C = 10, γ = 0.1</td><td class="num">0.923</td></tr>
+<tr><td>Polynomial</td><td>C = 10, d = 4, coef0 = 1</td><td class="num">0.921</td></tr>
+<tr class="alt"><td>Nystroem RBF</td><td>1,000 components</td><td class="num">0.920</td></tr></table>
+<ul class="bullets sm">
+<li>Binary grid: 16 RBF + 9 polynomial settings on 20k rows</li>
+<li>Multiclass: best is polynomial, macro-F1 0.517 (C = 10, d = 4)</li>
+</ul></div></div>
+
+</section>

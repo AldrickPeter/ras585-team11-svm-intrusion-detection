@@ -1,0 +1,15 @@
+<section id="formulation" data-transition="fade">
+<img class="bg" src="/_blob/bf63ef47a5e442e52c2c9f0dcff6d3a6" alt="">
+<h2 class="title">Problem formulation</h2>
+<div class="indent w1160 row anim" style="gap:32px">
+<div class="col" style="width:520px">
+<div class="card"><h3>Task 1 · Binary (primary)</h3><p class="txt">Normal (0) vs attack (1) for each flow, as a flow-level alert filter. We report attack recall and false-alarm rate.</p></div>
+<div class="card"><h3>Task 2 · Multiclass</h3><p class="txt">Normal plus 9 attack families; exposes the class imbalance.</p></div>
+</div>
+<div class="col" style="width:608px;gap:28px">
+<div><p class="eyebrow">Inputs</p><p class="body">42 flow features: 39 numeric plus proto, service, state</p></div>
+<div><p class="eyebrow">Selection metric</p><p class="body">Macro-F1 and balanced accuracy, because accuracy rewards ignoring rare classes</p></div>
+<div><p class="eyebrow">Assumption</p><p class="body">Each flow is judged on its own features, with no sequence context</p></div>
+</div></div>
+
+</section>

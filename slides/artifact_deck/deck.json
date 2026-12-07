@@ -1,0 +1,70 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T16:41:46Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "SVMs and Kernels for Network-Intrusion Detection — Team 11",
+ "order": [
+  "cover",
+  "agenda",
+  "part-a",
+  "motivation",
+  "formulation",
+  "data",
+  "preprocessing",
+  "part-b",
+  "svm-recap",
+  "baselines",
+  "weights",
+  "part-c",
+  "kernels",
+  "tuning",
+  "cost",
+  "part-d",
+  "test-results",
+  "failures",
+  "knobs",
+  "limitations",
+  "takeaways",
+  "references",
+  "thanks"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s0": {
+   "description": "Title and agenda",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Problem and data (Aldrick)",
+   "start": "part-a"
+  },
+  "s2": {
+   "description": "The linear SVM (YanBai)",
+   "start": "part-b"
+  },
+  "s3": {
+   "description": "Kernels and their cost (Yi-Hung)",
+   "start": "part-c"
+  },
+  "s4": {
+   "description": "Results and limits (Brian)",
+   "start": "part-d"
+  }
+ },
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

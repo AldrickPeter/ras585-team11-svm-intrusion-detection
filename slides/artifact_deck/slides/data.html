@@ -1,0 +1,16 @@
+<section id="data" data-transition="fade">
+<img class="bg" src="/_blob/b23ec95b3c74ad98888de5830a70e4e3" alt="">
+<h2 class="title">UNSW-NB15: imbalanced, and full of duplicates</h2>
+<div class="row anim">
+<div class="col" style="width:800px">
+<img class="fig" src="/_blob/0c64cbc0825e01ed6e26486daef52e58" alt="Bar chart of class counts in the UNSW-NB15 training set" style="width:800px;height:470px">
+<p class="note">Normal share: 32% of train vs 45% of test (distribution shift). Generic shrinks 40,000 → 4,181 after deduplication.</p>
+</div>
+<div class="col" style="width:704px;gap:28px">
+<div class="stat"><p class="big">175,341 / 82,332</p><p class="lbl">train / test flows in the official split, no missing values</p></div>
+<div class="stat"><p class="big">39%</p><p class="lbl">of training rows are exact duplicates (67,601)</p></div>
+<div class="stat"><p class="big">1,772</p><p class="lbl">feature vectors carry conflicting labels</p></div>
+<div class="stat"><p class="big">10.4%</p><p class="lbl">of test rows also appear in train (8,541)</p></div>
+</div></div>
+
+</section>

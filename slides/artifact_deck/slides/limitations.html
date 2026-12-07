@@ -1,0 +1,23 @@
+<section id="limitations" data-transition="fade">
+<img class="bg" src="/_blob/bf63ef47a5e442e52c2c9f0dcff6d3a6" alt="">
+<h2 class="title">Limitations and generalizability</h2>
+<div class="indent w1160 row anim" style="gap:48px">
+<div class="col" style="width:556px;gap:16px"><p class="eyebrow">Limitations</p>
+<ul class="bullets sm" style="gap:10px">
+<li>Validation overstated test macro-F1 by 0.07–0.09</li>
+<li>31% of normal test flows look like Fuzzers</li>
+<li>10.4% of test rows also appear in train</li>
+<li>1,772 conflicting labels set an error floor</li>
+<li>Train/test mix differs (32% vs 45% normal)</li>
+<li>Exact kernels saw only 20k of 86k rows</li>
+<li>Flows judged alone, with no sequence context</li>
+</ul></div>
+<div class="col" style="width:556px;gap:16px"><p class="eyebrow">What transfers</p>
+<ul class="bullets sm" style="gap:10px">
+<li>Reusable: dedupe → split → pipeline → validate → test once</li>
+<li>Reusable: macro-F1 and per-class recall reporting</li>
+<li>Must change: feature schema, category pooling, kernel subsample size</li>
+<li>Must re-calibrate: the alert threshold for new traffic</li>
+</ul></div></div>
+
+</section>
