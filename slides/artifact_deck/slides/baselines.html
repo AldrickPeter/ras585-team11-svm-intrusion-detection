@@ -1,0 +1,21 @@
+<section id="baselines" data-transition="fade">
+<img class="bg" src="/_blob/b23ec95b3c74ad98888de5830a70e4e3" alt="">
+<h2 class="title">Baselines and the linear SVM (validation)</h2>
+<div class="row anim">
+<div class="col" style="width:760px;gap:32px">
+<table class="tbl"><tr><th>Task</th><th>Model</th><th class="num">Macro-F1</th><th class="num">Bal. acc.</th><th class="num">Fit (s)</th></tr>
+<tr class="alt"><td>Binary</td><td>Majority class</td><td class="num">0.341</td><td class="num">0.500</td><td class="num">1</td></tr>
+<tr><td>Binary</td><td>Logistic regression</td><td class="num">0.911</td><td class="num">0.910</td><td class="num">5</td></tr>
+<tr class="alt"><td>Binary</td><td>Linear SVM (C = 10)</td><td class="num">0.912</td><td class="num">0.911</td><td class="num">15</td></tr>
+<tr><td>Multi</td><td>Majority class</td><td class="num">0.065</td><td class="num">0.100</td><td class="num">1</td></tr>
+<tr class="alt"><td>Multi</td><td>Logistic regression</td><td class="num">0.459</td><td class="num">0.626</td><td class="num">58</td></tr>
+<tr><td>Multi</td><td>Linear SVM (C = 10)</td><td class="num">0.451</td><td class="num">0.609</td><td class="num">391</td></tr></table>
+<ul class="bullets sm">
+<li>Binary: linear SVM ≈ logistic regression (0.912 vs 0.911)</li>
+<li>Multi: logistic regression slightly better and ~7× faster</li>
+<li>Best C = 10 sits at the grid edge, but gains above C = 1 are under 0.001</li>
+</ul></div>
+<img class="fig" src="/_blob/747fdfd1ea1f6a475d7afa793b59622c" alt="Validation macro-F1 against C for the binary linear SVM" style="width:744px;height:476px">
+</div>
+
+</section>

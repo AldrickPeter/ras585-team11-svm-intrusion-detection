@@ -1,0 +1,19 @@
+<section id="test-results" data-transition="fade">
+<img class="bg" src="/_blob/b23ec95b3c74ad98888de5830a70e4e3" alt="">
+<h2 class="title">Final test results (evaluated once)</h2>
+<table class="tbl anim"><tr><th>Task</th><th>Model</th><th class="num">Train rows</th><th class="num">Macro-F1</th><th class="num">Bal. acc.</th><th class="num">Attack recall</th><th class="num">False alarms</th></tr>
+<tr class="alt"><td>Binary</td><td>Logistic regression</td><td class="num">107,740</td><td class="num">0.830</td><td class="num">0.824</td><td class="num">97.9%</td><td class="num">33.2%</td></tr>
+<tr><td>Binary</td><td>Linear SVM</td><td class="num">107,740</td><td class="num">0.827</td><td class="num">0.821</td><td class="num">98.7%</td><td class="num">34.5%</td></tr>
+<tr class="alt best"><td>Binary</td><td>Polynomial SVM (best)</td><td class="num">20,000</td><td class="num">0.855</td><td class="num">0.849</td><td class="num">96.6%</td><td class="num">26.7%</td></tr>
+<tr><td>Binary</td><td>RBF SVM</td><td class="num">20,000</td><td class="num">0.853</td><td class="num">0.847</td><td class="num">96.9%</td><td class="num">27.5%</td></tr>
+<tr class="alt"><td>Multi</td><td>Logistic regression</td><td class="num">107,740</td><td class="num">0.350</td><td class="num">0.567</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>Multi</td><td>Linear SVM</td><td class="num">107,740</td><td class="num">0.344</td><td class="num">0.557</td><td class="num">–</td><td class="num">–</td></tr>
+<tr class="alt"><td>Multi</td><td>Polynomial SVM</td><td class="num">20,000</td><td class="num">0.382</td><td class="num">0.533</td><td class="num">–</td><td class="num">–</td></tr>
+<tr class="best"><td>Multi</td><td>RBF SVM (best)</td><td class="num">20,000</td><td class="num">0.387</td><td class="num">0.528</td><td class="num">–</td><td class="num">–</td></tr>
+</table>
+<ul class="bullets sm anim2" style="margin-top:28px">
+<li>Binary: polynomial SVM best (0.855); false alarms 34.5% → 26.7% vs linear. All models drop 0.07–0.09 from validation because test normal traffic differs.</li>
+<li>Multi: RBF best macro-F1 (0.387); class-weighted linear models keep the best balanced accuracy. Majority class: 0.355 binary, 0.062 multi.</li>
+</ul>
+
+</section>

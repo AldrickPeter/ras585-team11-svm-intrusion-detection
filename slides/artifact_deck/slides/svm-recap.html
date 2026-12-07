@@ -1,0 +1,12 @@
+<section id="svm-recap" data-transition="fade">
+<img class="bg" src="/_blob/00cf0f18804659db5a6f0716f22f785b" alt="">
+<h2 class="title">Linear SVM: a maximum-margin detector</h2>
+<div class="indent" style="width:1100px">
+<div class="kv anim">
+<p class="k">Score</p><p class="v">f(x) = wᵀx + b; the sign gives normal or attack.</p>
+<p class="k">Training</p><p class="v">Maximize the margin while <b>hinge loss</b> penalizes points inside it or on the wrong side.</p>
+<p class="k">C</p><p class="v">Small C: wider, more regularized margin. Large C: fewer training violations.</p>
+<p class="k">Weights</p><p class="v">class_weight = 'balanced' raises the penalty on rare classes.</p>
+</div></div>
+<aside>Scales to all 86,192 training rows, and the weights can be read directly.</aside>
+</section>

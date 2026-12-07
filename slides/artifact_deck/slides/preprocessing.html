@@ -1,0 +1,16 @@
+<section id="preprocessing" data-transition="fade">
+<img class="bg" src="/_blob/bc9e3c8e7833281f62ee3a21d1b3b75c" alt="">
+<h2 class="title">Leakage-safe preprocessing and design</h2>
+<div class="w1440 col anim" style="gap:44px">
+<div class="row" style="gap:24px"><div class="step"><p class="n">STEP 1</p><h3>Deduplicate train</h3><p class="txt">107,740 unique rows</p></div>
+<div class="step"><p class="n">STEP 2</p><h3>Stratified 80/20 split</h3><p class="txt">86,192 / 21,548</p></div>
+<div class="step"><p class="n">STEP 3</p><h3>Pipeline fit on train only</h3><p class="txt">log1p · scale · one-hot</p></div>
+<div class="step"><p class="n">STEP 4</p><h3>Tune on validation</h3><p class="txt">C, γ, degree, weights</p></div>
+<div class="step last"><p class="n">STEP 5</p><h3>Test once</h3><p class="txt">frozen configs</p></div></div>
+<ul class="bullets">
+<li><b>Signed log1p</b> tames heavy tails (skew of trans_depth = 136, sbytes = 36) before <b>standardizing</b>; SVM margins and RBF distances depend on scale.</li>
+<li><b>One-hot</b> proto (133 levels), service (13), state (9); levels under 0.1% pooled, unseen levels ignored.</li>
+<li>Exact kernel SVMs train on a <b>20k stratified subsample</b>; the Nystroem RBF approximation uses all 86k rows.</li>
+</ul></div>
+
+</section>
