@@ -108,7 +108,7 @@ report/  slides/    written report and slide deck sources + exported PDFs
 | Yi-Hung Ting (C) | Polynomial/RBF kernels, Nystroem, heatmap and learning curve (`04`), report section 6, kernel slides |
 | Brian / BBQ0913 (D) | Error analysis, class-weight and threshold studies (`06`), smoke-test checks, report sections 7–9, evaluation slides |
 
-The same statement is in [report/contributions.md](report/contributions.md) and the report PDF. An AI coding assistant (Claude) helped scaffold the code, run the experiments and draft report text; the team reviewed all outputs.
+The same statement is in [report/contributions.md](report/contributions.md) and the report PDF
 
 ## Deliverables
 
